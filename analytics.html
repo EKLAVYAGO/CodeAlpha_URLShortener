@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — Sniplink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo"><div class="logo-icon">⚡</div><span class="logo-text">Sniplink</span></a>
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a>
+        <a href="analytics.html" class="nav-item active"><span class="nav-icon">📈</span><span class="nav-text">Analytics</span></a>
+        <a href="profile.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-text">Profile</span></a>
+        <a href="settings.html" class="nav-item"><span class="nav-icon">⚙️</span><span class="nav-text">Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-text">Home</span></a>
+        <button class="nav-item" id="logoutBtn"><span class="nav-icon">🚪</span><span class="nav-text">Logout</span></button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar" id="topbar">
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="search-bar">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search..." id="globalSearch">
+          <kbd class="search-kbd">⌘K</kbd>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+            <span class="theme-icon-dark">🌙</span><span class="theme-icon-light">☀️</span>
+          </button>
+          <button class="notification-btn" id="notificationBtn" title="Notifications">
+            🔔<span class="notification-badge">3</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <button class="user-avatar-btn" id="userAvatarBtn">
+              <div class="avatar" id="userAvatar">EK</div>
+              <span class="user-name" id="userName">Eklavya</span>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu" id="dropdownMenu">
+              <a href="profile.html" class="dropdown-item">👤 Profile</a>
+              <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+              <a href="analytics.html" class="dropdown-item">📈 Analytics</a>
+              <hr class="dropdown-divider">
+              <button class="dropdown-item" id="dropdownLogout">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div><h1 class="page-title">Analytics</h1><p class="page-subtitle">Track performance across all your links</p></div>
+        </div>
+
+        <!-- URL Selector -->
+        <div class="analytics-url-selector">
+          <span class="url-selector-label">📊 Showing analytics for:</span>
+          <select class="url-selector-dropdown" id="urlSelector">
+            <option value="all">All URLs (Aggregate)</option>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <!-- Stats -->
+        <div class="analytics-stats" id="analyticsStats">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">📈 Daily Clicks</h3>
+              <div class="chart-period">
+                <button class="period-btn" data-period="7d">7 Days</button>
+                <button class="period-btn active" data-period="30d">30 Days</button>
+                <button class="period-btn" data-period="90d">90 Days</button>
+              </div>
+            </div>
+            <div class="bar-chart-container" id="dailyChartContainer">
+              <div class="bar-chart-y-labels" id="dailyYLabels"></div>
+              <div class="bar-chart" id="dailyChart"></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">📊 Monthly Overview</h3>
+            </div>
+            <div class="bar-chart-container" id="monthlyChartContainer">
+              <div class="bar-chart-y-labels" id="monthlyYLabels"></div>
+              <div class="bar-chart" id="monthlyChart"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Tables -->
+        <div class="data-tables-grid">
+          <div class="data-table-card">
+            <div class="data-table-header"><h3>🔗 Top Referrers</h3></div>
+            <table class="data-table" id="referrersTable">
+              <thead><tr><th>Source</th><th>Visits</th><th>Share</th></tr></thead>
+              <tbody id="referrersBody"></tbody>
+            </table>
+          </div>
+          <div class="data-table-card">
+            <div class="data-table-header"><h3>🌍 Countries</h3></div>
+            <table class="data-table" id="countriesTable">
+              <thead><tr><th>Country</th><th>Visits</th><th>Share</th></tr></thead>
+              <tbody id="countriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Distribution -->
+        <div class="distribution-grid">
+          <div class="distribution-card">
+            <h3>💻 Devices</h3>
+            <div class="distribution-list" id="devicesList"></div>
+          </div>
+          <div class="distribution-card">
+            <h3>🌐 Browsers</h3>
+            <div class="distribution-list" id="browsersList"></div>
+          </div>
+          <div class="distribution-card">
+            <h3>🖥️ Operating Systems</h3>
+            <div class="distribution-list" id="osList"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/analytics.js"></script>
+</body>
+</html>

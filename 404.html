@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Not Found — Sniplink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body, html { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+    .error-page { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; width: 100vw; background: var(--bg-primary); position: relative; text-align: center; z-index: 1; padding: 20px; }
+    
+    .error-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; z-index: -1; animation: float 10s ease-in-out infinite alternate; }
+    .orb-1 { width: 300px; height: 300px; background: var(--accent-primary); top: 10%; left: 15%; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: var(--accent-secondary); bottom: 10%; right: 10%; animation-delay: -3s; }
+    .orb-3 { width: 250px; height: 250px; background: var(--accent-tertiary); top: 40%; left: 50%; animation-delay: -5s; }
+    
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -50px) scale(1.1); }
+    }
+    @keyframes floatText {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+    
+    .error-code { font-family: var(--font-heading); font-size: 12rem; font-weight: 700; line-height: 1; margin: 0; background: var(--accent-gradient-full); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: floatText 6s ease-in-out infinite; text-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .error-title { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--text-primary); margin: 20px 0 10px; }
+    .error-text { font-size: 1.1rem; color: var(--text-secondary); max-width: 500px; margin: 0 auto 40px; line-height: 1.6; }
+    .error-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    
+    .theme-toggle-container { position: absolute; top: 24px; right: 24px; z-index: 10; }
+    
+    @media (max-width: 768px) {
+      .error-code { font-size: 8rem; }
+      .error-title { font-size: 1.75rem; }
+    }
+    @media (max-width: 480px) {
+      .error-code { font-size: 6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="theme-toggle-container">
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme" style="background:var(--glass-bg); border:1px solid var(--glass-border); padding:8px; border-radius:var(--radius-full); cursor:pointer; color:var(--text-primary);">
+      <span class="theme-icon-dark">🌙</span><span class="theme-icon-light" style="display:none;">☀️</span>
+    </button>
+  </div>
+
+  <div class="error-page">
+    <div class="error-orb orb-1"></div>
+    <div class="error-orb orb-2"></div>
+    <div class="error-orb orb-3"></div>
+    
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">Oops! Link Not Found 🧭</h2>
+    <p class="error-text">The page or shortened URL you're looking for doesn't exist, has expired, or was removed by the owner.</p>
+    
+    <div class="error-actions">
+      <a href="index.html" class="btn btn-primary btn-lg">← Back to Home</a>
+      <a href="dashboard.html" class="btn btn-secondary btn-lg">Go to Dashboard</a>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

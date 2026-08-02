@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sniplink — Shorten, Share, and Track your URLs with powerful analytics. Free URL shortener with custom aliases and QR codes.">
+  <title>Sniplink — Shorten. Share. Track.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">Sniplink</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#stats" class="nav-link">Stats</a></li>
+      <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <span class="theme-icon-dark">🌙</span>
+        <span class="theme-icon-light">☀️</span>
+      </button>
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+      <a href="register.html" class="btn btn-primary">Sign up free</a>
+    </div>
+    <button class="mobile-nav-toggle" id="mobileNavToggle">☰</button>
+  </nav>
+  
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#stats" class="nav-link">Stats</a>
+    <a href="#testimonials" class="nav-link">Testimonials</a>
+    <a href="login.html" class="nav-link">Log in</a>
+    <a href="register.html" class="btn btn-primary" style="text-align:center">Sign up free</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge">✨ Free URL Shortener — No signup required</span>
+      <h1>Shorten Your Links,<br><span class="gradient-text">Amplify Your Reach</span></h1>
+      <p class="hero-subtitle">Transform long, ugly URLs into short, powerful links. Track every click with detailed analytics. Trusted by 10,000+ creators worldwide.</p>
+      <form class="hero-form" id="heroForm">
+        <input type="url" placeholder="Paste your long URL here..." id="heroUrlInput" required autocomplete="off">
+        <button type="submit" class="btn btn-primary" id="heroShortenBtn">Shorten ⚡</button>
+      </form>
+      <div class="hero-result" id="heroResult" style="display:none">
+        <div class="hero-result-card">
+          <span class="hero-result-url" id="heroResultUrl"></span>
+          <button class="btn btn-sm btn-secondary" id="heroResultCopy">📋 Copy</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-value" data-count="10000000">0</div><div class="hero-stat-label">Links Created</div></div>
+        <div class="hero-stat"><div class="hero-stat-value" data-count="500000000">0</div><div class="hero-stat-label">Clicks Tracked</div></div>
+        <div class="hero-stat"><div class="hero-stat-value" data-count="50000">0</div><div class="hero-stat-label">Happy Users</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="section-header reveal-element">
+      <span class="section-badge">✨ Features</span>
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-subtitle">Powerful tools to shorten, share, and track your links with ease</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal-element">
+        <div class="feature-icon purple">⚡</div>
+        <h3 class="feature-title">Lightning Fast</h3>
+        <p class="feature-desc">Generate short URLs in milliseconds. Our global CDN ensures blazing-fast redirects worldwide.</p>
+      </div>
+      <div class="feature-card reveal-element">
+        <div class="feature-icon cyan">📊</div>
+        <h3 class="feature-title">Detailed Analytics</h3>
+        <p class="feature-desc">Track clicks, locations, devices, and referrers. Make data-driven decisions with real-time insights.</p>
+      </div>
+      <div class="feature-card reveal-element">
+        <div class="feature-icon green">🔗</div>
+        <h3 class="feature-title">Custom Aliases</h3>
+        <p class="feature-desc">Create memorable, branded short links. Use custom aliases to make your URLs stand out.</p>
+      </div>
+      <div class="feature-card reveal-element">
+        <div class="feature-icon orange">🛡️</div>
+        <h3 class="feature-title">Secure & Reliable</h3>
+        <p class="feature-desc">Enterprise-grade security with HTTPS encryption. 99.9% uptime guaranteed for all your links.</p>
+      </div>
+      <div class="feature-card reveal-element">
+        <div class="feature-icon pink">📱</div>
+        <h3 class="feature-title">QR Codes</h3>
+        <p class="feature-desc">Auto-generate QR codes for every link. Download and share them anywhere, online or offline.</p>
+      </div>
+      <div class="feature-card reveal-element">
+        <div class="feature-icon blue">🌍</div>
+        <h3 class="feature-title">Global Reach</h3>
+        <p class="feature-desc">Distributed across 150+ countries. Your links work fast no matter where your audience is.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section" id="stats">
+    <div class="stats-grid">
+      <div class="stat-item reveal-element"><div class="stat-number" data-count="10">0</div><div class="stat-label">Million+ Links</div></div>
+      <div class="stat-item reveal-element"><div class="stat-number" data-count="500">0</div><div class="stat-label">Million+ Clicks</div></div>
+      <div class="stat-item reveal-element"><div class="stat-number" data-count="150">0</div><div class="stat-label">Countries</div></div>
+      <div class="stat-item reveal-element"><div class="stat-number">99.9%</div><div class="stat-label">Uptime</div></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header reveal-element">
+      <span class="section-badge">💬 Testimonials</span>
+      <h2 class="section-title">Loved by Creators</h2>
+      <p class="section-subtitle">See what our users have to say about Sniplink</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal-element">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Sniplink transformed how we share content. The analytics dashboard is incredible — we can see exactly where our audience comes from and optimize our campaigns.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SK</div>
+          <div class="testimonial-info">
+            <div class="author-name">Sarah Kim</div>
+            <div class="author-role">Marketing Lead at TechFlow</div>
+          </div>
+        </div>
+        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="testimonial-card reveal-element">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The custom alias feature is a game-changer for our brand. We went from generic short links to memorable, branded URLs that our customers actually remember.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JM</div>
+          <div class="testimonial-info">
+            <div class="author-name">James Mitchell</div>
+            <div class="author-role">Founder at DevStack</div>
+          </div>
+        </div>
+        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="testimonial-card reveal-element">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">As a content creator, I need to track every link I share. Sniplink's dashboard gives me all the data I need in a beautiful, easy-to-understand interface.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AP</div>
+          <div class="testimonial-info">
+            <div class="author-name">Aisha Patel</div>
+            <div class="author-role">YouTuber & Blogger</div>
+          </div>
+        </div>
+        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="cta-card reveal-element">
+      <h2 class="cta-title">Ready to Shorten Smarter?</h2>
+      <p class="cta-text">Join 50,000+ creators and marketers who trust Sniplink to manage their links.</p>
+      <a href="register.html" class="btn btn-primary btn-lg">Get Started Free →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-icon">⚡</div>
+          <span class="logo-text">Sniplink</span>
+        </a>
+        <p class="footer-desc">The modern URL shortener for creators, marketers, and developers. Shorten, share, and track with confidence.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" title="Twitter">𝕏</a>
+          <a href="#" class="social-link" title="GitHub">GH</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+          <a href="#" class="social-link" title="Discord">DC</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">Integrations</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">GDPR</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sniplink. All rights reserved. Built with ❤️ for the web.</p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module">
+    /* ===========================================
+       LANDING PAGE INTERACTIVE LOGIC
+       =========================================== */
+    import { showToast, copyToClipboard, formatNumber } from './js/utils.js';
+    import { API } from './js/api.js';
+    import { validateURL } from './js/validation.js';
+
+    // ---- Navbar Scroll Effect ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ---- Mobile Nav Toggle ----
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    if (mobileNavToggle && mobileNav) {
+      mobileNavToggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('active');
+        mobileNavToggle.textContent = mobileNav.classList.contains('active') ? '✕' : '☰';
+      });
+      // Close mobile nav when clicking a link
+      mobileNav.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('active');
+          mobileNavToggle.textContent = '☰';
+        });
+      });
+    }
+
+    // ---- Smooth Scroll for Nav Links ----
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ---- Hero Form Submission ----
+    const heroForm = document.getElementById('heroForm');
+    const heroResult = document.getElementById('heroResult');
+    const heroResultUrl = document.getElementById('heroResultUrl');
+    const heroResultCopy = document.getElementById('heroResultCopy');
+
+    heroForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const urlInput = document.getElementById('heroUrlInput');
+      const submitBtn = document.getElementById('heroShortenBtn');
+      const url = urlInput.value.trim();
+
+      // Validate
+      const validation = validateURL(url);
+      if (!validation.valid) {
+        showToast(validation.message, 'error');
+        urlInput.focus();
+        return;
+      }
+
+      // Show loading
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span> Shortening...';
+
+      try {
+        const response = await API.generateShortURL({ originalUrl: url });
+        if (response.success) {
+          heroResultUrl.textContent = response.data.shortUrl;
+          heroResult.style.display = 'block';
+          showToast('URL shortened successfully!', 'success');
+        }
+      } catch (err) {
+        showToast('Something went wrong. Please try again.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Shorten ⚡';
+      }
+    });
+
+    // Copy result
+    if (heroResultCopy) {
+      heroResultCopy.addEventListener('click', async () => {
+        const url = heroResultUrl.textContent;
+        const success = await copyToClipboard(url);
+        if (success) {
+          showToast('Copied to clipboard!', 'success');
+          heroResultCopy.textContent = '✅ Copied!';
+          setTimeout(() => { heroResultCopy.textContent = '📋 Copy'; }, 2000);
+        }
+      });
+    }
+
+    // ---- Scroll Reveal Animation ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          // Stagger animation for siblings
+          const delay = entry.target.dataset.delay || 0;
+          setTimeout(() => {
+            entry.target.classList.add('revealed');
+          }, delay);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal-element').forEach((el, index) => {
+      el.dataset.delay = (index % 3) * 150; // Stagger within each group
+      revealObserver.observe(el);
+    });
+
+    // ---- Animated Counter ----
+    function animateCounter(element, target, suffix = '') {
+      const duration = 2000;
+      const start = 0;
+      const startTime = performance.now();
+      
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+        const current = Math.floor(start + (target - start) * eased);
+        
+        if (target >= 1000000) {
+          element.textContent = (current / 1000000).toFixed(current >= target ? 0 : 1) + 'M+' + suffix;
+        } else if (target >= 1000) {
+          element.textContent = (current / 1000).toFixed(current >= target ? 0 : 1) + 'K+' + suffix;
+        } else {
+          element.textContent = current + suffix;
+        }
+        
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Counter observer
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const count = parseInt(el.dataset.count);
+          if (count) {
+            animateCounter(el, count);
+          }
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => {
+      counterObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
